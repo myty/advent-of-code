@@ -9,7 +9,12 @@
   "features": {
     "edit_prediction_provider": "none"
   },
+  "show_edit_predictions": false,
   "languages": {
+    "CSharp": {
+      "enable_language_server": true,
+      "language_servers": ["roslyn"]
+    },
     "Markdown": {
       "enable_language_server": false
     }

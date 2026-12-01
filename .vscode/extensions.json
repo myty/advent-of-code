@@ -1,6 +1,8 @@
 {
   "recommendations": [
     "editorconfig.editorconfig",
-    "denoland.vscode-deno"
+    "denoland.vscode-deno",
+    "ms-dotnettools.csharp",
+    "ms-dotnettools.csdevkit"
   ]
 }

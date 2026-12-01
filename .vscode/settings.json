@@ -3,6 +3,7 @@
   "deno.lint": true,
   "editor.defaultFormatter": "denoland.vscode-deno",
   "editor.formatOnSave": true,
+  "editor.inlineSuggest.enabled": false,
   "editor.insertSpaces": true,
   "editor.tabSize": 2,
   "files.eol": "\n",
