@@ -9,6 +9,21 @@ coursework, practice problems, a speed contest, or to challenge each other.
 
 I'm using [Mise](https://mise.jdx.dev/) to manage my development environment.
 
+## 2026
+
+For 2026, I'm using C# with .NET 11. Mise manages the SDK, CSharpier, and
+aoc-cli, as well as the daily workflow:
+
+```sh
+cd 2026
+mise run download 1
+mise run test 1
+mise run run 1
+```
+
+See the [2026 README](./2026/README.md) for setup, formatting, and submitting
+answers.
+
 ## 2025
 
 For 2025, I've decided to solve the puzzles in [Go](https://go.dev/). It's a language that I've been trying to learn and what a better way to learn a new language than to solve puzzles with it?

@@ -1,0 +1,31 @@
+[tools]
+dotnet = "11.0.100"
+"dotnet:csharpier" = "latest"
+
+[env]
+DOTNET_ROOT = { value = "{{ tools.dotnet.path }}", tools = true }
+DOTNET_ROLL_FORWARD = "Major"
+
+[tasks.download]
+description = "Create a day and download its puzzle and input"
+run = "bash scripts/day.sh download"
+
+[tasks.refresh]
+description = "Refresh a day's puzzle description"
+run = "bash scripts/day.sh refresh"
+
+[tasks.run]
+description = "Run a day's solution"
+run = "bash scripts/day.sh run"
+
+[tasks.test]
+description = "Run a day's tests"
+run = "bash scripts/day.sh test"
+
+[tasks.submit]
+description = "Submit an answer for a day and part"
+run = "bash scripts/day.sh submit"
+
+[tasks.format]
+description = "Format a day's C# code"
+run = "bash scripts/day.sh format"
