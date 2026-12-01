@@ -1,0 +1,30 @@
+name: "2026"
+on:
+  push:
+    paths:
+      - "2026/**"
+      - ".github/workflows/tests-2026.yml"
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_ROLL_FORWARD: Major
+    defaults:
+      run:
+        working-directory: "2026"
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: "11.0.100"
+      - name: Install CSharpier
+        run: dotnet tool install --global csharpier
+      - name: Check formatting
+        run: ~/.dotnet/tools/csharpier check .
+      - name: Run tests
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for project in dayTemplate/tests/*.csproj day[0-9][0-9]/tests/*.csproj; do
+            dotnet test "$project"
+          done
