@@ -26,8 +26,16 @@ mise run refresh 1
 
 `download` creates `day01` from `dayTemplate` if it does not exist, then
 downloads `input` and `puzzle.md`. It preserves existing files and retries only
-missing downloads. Add your solution to `Program.cs` and your xUnit tests in
-the `tests` directory.
+missing downloads. Add your solution to the day's `Solution.cs` and its xUnit
+tests to the day's `tests` directory. All days share one executable and one
+test project; the daily commands select the requested day.
+
+Each day uses a uniquely named class in the `AdventOfCode` namespace, such as
+`Day01`, and a corresponding `Day01Tests` class. Prefix additional test class
+names with the day name so the daily test command selects them. The SDK's
+implicit global usings apply to both projects, and the test project also
+globally imports xUnit. Test classes group each day's tests; fixtures or
+collections can be added if shared setup or execution control becomes necessary.
 
 `submit` takes the day, part (1 or 2), and your explicit answer. `refresh`
 overwrites only `puzzle.md`, so use it after unlocking part two.

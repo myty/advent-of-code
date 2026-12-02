@@ -12,6 +12,8 @@ fi
 
 day=$((10#$day))
 printf -v day_dir '%s/day%02d' "$root" "$day"
+printf -v day_name 'Day%02d' "$day"
+printf -v day_folder 'day%02d' "$day"
 
 if [[ "$action" == submit ]]; then
   if [[ $# -ne 4 || ( "$3" != 1 && "$3" != 2 ) || -z "$4" ]]; then
@@ -30,6 +32,8 @@ if [[ "$action" == download && ! -e "$day_dir" ]]; then
   mkdir "$day_dir"
   (cd "$root/dayTemplate" && tar --exclude=bin --exclude=obj -cf - .) |
     (cd "$day_dir" && tar -xf -)
+  sed "s/DayTemplate/$day_name/g; s/dayTemplate/$day_folder/g" "$root/dayTemplate/Solution.cs" > "$day_dir/Solution.cs"
+  sed "s/DayTemplate/$day_name/g; s/dayTemplate/$day_folder/g" "$root/dayTemplate/tests/SolutionTests.cs" > "$day_dir/tests/SolutionTests.cs"
 fi
 
 if [[ ! -d "$day_dir" ]]; then
@@ -54,10 +58,10 @@ case "$action" in
     aoc download --year 2026 --day "$day" --puzzle-only --overwrite
     ;;
   run)
-    dotnet run --project DayTemplate.csproj
+    dotnet run --project "$root/AdventOfCode.csproj" -- "$day"
     ;;
   test)
-    dotnet test tests/DayTemplate.Tests.csproj
+    dotnet test "$root/AdventOfCode.Tests.csproj" --filter "FullyQualifiedName~${day_name}"
     ;;
   format)
     csharpier format .

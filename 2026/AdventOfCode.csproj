@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="tests/**/*.cs" />
+    <Using Include="System.Reflection" />
+    <Compile Remove="dayTemplate/**/*.cs;day*/tests/**/*.cs;tests/**/*.cs;**/obj/**/*.cs;**/bin/**/*.cs" />
   </ItemGroup>
 </Project>
