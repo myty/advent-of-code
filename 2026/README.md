@@ -39,3 +39,15 @@ collections can be added if shared setup or execution control becomes necessary.
 
 `submit` takes the day, part (1 or 2), and your explicit answer. `refresh`
 overwrites only `puzzle.md`, so use it after unlocking part two.
+
+## Commit formatting
+
+Install the repository's pre-commit hook once from the repository root:
+
+```sh
+mise install hk
+mise exec -- hk install --mise
+```
+
+The hook formats staged 2026 C# files with CSharpier and preserves unstaged
+changes. Install the 2026 Mise tools above before committing.

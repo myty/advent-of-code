@@ -1,0 +1,10 @@
+amends "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Config.pkl"
+
+steps {
+  ["csharpier"] {
+    dir = "2026"
+    glob = "**/*.cs"
+    check = "mise exec -- csharpier check {{files}}"
+    fix = "mise exec -- csharpier format {{files}}"
+  }
+}

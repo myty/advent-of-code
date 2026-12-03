@@ -2,3 +2,4 @@ monorepo_root = true
 
 [tools]
 "cargo:aoc-cli" = "latest"
+hk = "2.11.1"
