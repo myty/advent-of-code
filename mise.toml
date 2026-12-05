@@ -1,5 +1,19 @@
-monorepo_root = true
+[monorepo]
+config_roots = [
+  "2023",
+  "2024",
+  "2025",
+  "2026",
+]
 
 [tools]
 "cargo:aoc-cli" = "latest"
 hk = "2.11.1"
+
+[tasks.zed]
+description = "Open the monorepo in Zed with a year's toolchain"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+exec mise -C "${1:?Usage: mise run zed YEAR}" exec -- zed ..
+'''
