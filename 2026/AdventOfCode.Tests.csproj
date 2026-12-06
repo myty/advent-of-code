@@ -16,6 +16,7 @@
     <Using Include="Xunit" />
     <Compile Include="day??/tests/**/*.cs" Exclude="**/obj/**;**/bin/**" />
     <None Update="day??/tests/test-input" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="day??/tests/test-input-*" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="AdventOfCode.csproj" />
   </ItemGroup>
 </Project>
